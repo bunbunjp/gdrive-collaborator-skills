@@ -55,11 +55,12 @@ rclone lsl <REMOTE>:path/to/file
 
 ### 推奨実行方法
 
-アクセストークンはコマンド引数に直接渡さず、一時的な環境変数で渡します。
+アクセストークンはコマンド引数では受け付けず、一時的な環境変数で渡します。
 
 ```bash
 export GDRIVE_ACCESS_TOKEN="..."
 python3 scripts/get_gdoc_comments.py <FILE_ID>
+unset GDRIVE_ACCESS_TOKEN
 ```
 
 JSON が必要な場合は次を使います。

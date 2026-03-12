@@ -77,11 +77,6 @@ def parse_args():
     )
     parser.add_argument("file_id", help="Google Docs file ID")
     parser.add_argument(
-        "--access-token",
-        default=os.environ.get("GDRIVE_ACCESS_TOKEN"),
-        help="OAuth access token. Defaults to GDRIVE_ACCESS_TOKEN.",
-    )
-    parser.add_argument(
         "--format",
         choices=("text", "json"),
         default="text",
@@ -92,15 +87,16 @@ def parse_args():
 
 def main():
     args = parse_args()
-    if not args.access_token:
+    access_token = os.environ.get("GDRIVE_ACCESS_TOKEN")
+    if not access_token:
         print(
-            "Access token is required. Set GDRIVE_ACCESS_TOKEN or pass --access-token.",
+            "Access token is required. Set GDRIVE_ACCESS_TOKEN.",
             file=sys.stderr,
         )
         return 1
 
     try:
-        comments = fetch_comments(args.file_id, args.access_token)
+        comments = fetch_comments(args.file_id, access_token)
     except urllib.error.HTTPError as error:
         body = error.read().decode("utf-8", errors="replace")
         print(f"HTTP Error: {error.code} - {body}", file=sys.stderr)

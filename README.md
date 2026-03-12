@@ -91,11 +91,12 @@ rclone lsl <REMOTE>:path/to/file
 
 ### Fetch Google Docs comments
 
-アクセストークンは引数ではなく、一時的な環境変数で渡すことを推奨します。
+アクセストークンはコマンド引数では受け付けず、一時的な環境変数でのみ渡します。
 
 ```bash
 export GDRIVE_ACCESS_TOKEN="..."
 python3 scripts/get_gdoc_comments.py <FILE_ID>
+unset GDRIVE_ACCESS_TOKEN
 ```
 
 JSON 形式で出力する場合:
@@ -110,3 +111,4 @@ python3 scripts/get_gdoc_comments.py <FILE_ID> --format json
 
 - アクセストークンや `rclone config dump` の出力は共有しないでください
 - remote 名、フォルダ名、ファイル ID、コメント本文には業務情報が含まれる場合があります
+- 作業中に生成した JSON やテキスト出力は Git に含めないでください

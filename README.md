@@ -1,6 +1,8 @@
-# gdrive-collaborator
+# gdrive-collaborator-skills
 
-Google Drive 上のファイル探索と、Google ドキュメントのコメント取得を支援する skill です。`rclone` で Drive を確認し、必要な場合のみ補助スクリプトでコメントを取得します。
+このリポジトリでは、配布対象の skill を `gdrive-collaborator/` 配下に置いています。インストール時はそのディレクトリだけをコピーする前提です。
+
+`gdrive-collaborator` は、Google Drive 上のファイル探索と Google ドキュメントのコメント取得を支援する skill です。`rclone` で Drive を確認し、必要な場合のみ補助スクリプトでコメントを取得します。
 
 ## Features
 
@@ -22,6 +24,8 @@ remote 名は固定ではありません。`gdrive` 以外でも利用できま�
 ### Codex
 
 ```bash
+git clone https://github.com/bunbunjp/gdrive-collaborator-skills.git
+cd gdrive-collaborator-skills
 mkdir -p ~/.codex/skills
 cp -R ./gdrive-collaborator ~/.codex/skills/gdrive-collaborator
 ```
@@ -31,6 +35,8 @@ Codex を再起動してください。
 ### Gemini CLI
 
 ```bash
+git clone https://github.com/bunbunjp/gdrive-collaborator-skills.git
+cd gdrive-collaborator-skills
 gemini skill install ./gdrive-collaborator
 ```
 
@@ -94,6 +100,7 @@ rclone lsl <REMOTE>:path/to/file
 アクセストークンはコマンド引数では受け付けず、一時的な環境変数でのみ渡します。
 
 ```bash
+cd gdrive-collaborator
 export GDRIVE_ACCESS_TOKEN="..."
 python3 scripts/get_gdoc_comments.py <FILE_ID>
 unset GDRIVE_ACCESS_TOKEN
@@ -102,6 +109,7 @@ unset GDRIVE_ACCESS_TOKEN
 JSON 形式で出力する場合:
 
 ```bash
+cd gdrive-collaborator
 python3 scripts/get_gdoc_comments.py <FILE_ID> --format json
 ```
 

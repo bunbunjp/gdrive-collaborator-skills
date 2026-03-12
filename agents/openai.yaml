@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Drive Collaborator"
+  short_description: "Drive探索とGoogle Docsコメント取得"
+  default_prompt: "Use $gdrive-collaborator to inspect Google Drive files and fetch Google Docs comments safely."

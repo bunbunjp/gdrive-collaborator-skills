@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Local virtual environment for html-to-pptx skill
+scripts/.venv/
+
+
+
